@@ -60,8 +60,8 @@ const MENU_ITEMS: Array<{
   },
   {
     id: 'game',
-    label: 'Trang 4 · Trò chơi: Bé ơi, bỏ vào thùng nào?',
-    desc: 'Kéo thả 10 món rác ngẫu nhiên, dùng gợi ý và leo bảng điểm cao!',
+    label: 'Trang 4 · Trò chơi: Bỏ rác đúng thùng',
+    desc: 'Kéo thả hoặc chạm chọn thùng rác cho 10 đồ vật quen thuộc ở trường học!',
     icon: 'gamepad',
     bg: '#FFC9D3',
     action: (p) => p.onJumpToPage(4),
