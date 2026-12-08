@@ -1,0 +1,6 @@
+{
+  "name": "Tiếng Nói Xanh — Cẩm Nang Phân Loại Rác Pixel",
+  "description": "Cuốn cẩm nang phân loại rác phong cách pixel art pastel của dự án Tiếng nói xanh – Nhóm 3, lớp 11K, Trường THPT FPT Cần Thơ.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

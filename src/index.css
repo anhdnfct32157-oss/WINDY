@@ -1,0 +1,340 @@
+@import "tailwindcss";
+
+/* =========================================================
+   TIẾNG NÓI XANH — PASTEL PIXEL DESIGN SYSTEM VARIABLES
+   Nhóm 3 · Lớp 11K · THPT FPT Cần Thơ
+   ========================================================= */
+:root {
+  --bg-cream: #fff8e7;
+  --bg-mint: #bfebd7;
+  --bg-leaf: #cfefb5;
+  --bg-butter: #ffe9a8;
+  --bg-peach: #ffc9d3;
+  --bg-sky: #bfe0ff;
+  --bg-lavender: #dcd0ff;
+  --ink-dark: #3a4552;
+  --ink-muted: #556372;
+  --pixel-border: #5b6b7a;
+  --pixel-shadow: #5b6b7a;
+  --pixel-border-width: 3px;
+  --pixel-shadow-offset: 4px;
+  --font-pixel: 'Pixelify Sans', 'VT323', 'Courier New', monospace;
+  --font-body: 'Nunito', 'Segoe UI', 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  color: var(--ink-dark);
+  background: linear-gradient(160deg, var(--bg-cream) 0%, #f3fbef 48%, var(--bg-sky) 100%);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  letter-spacing: normal;
+}
+
+.font-pixel {
+  font-family: var(--font-pixel);
+  line-height: 1.35;
+  letter-spacing: normal;
+}
+
+.font-body {
+  font-family: var(--font-body);
+  line-height: 1.6;
+  letter-spacing: normal;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* =========================================================
+   KHUNG & NÚT PIXEL ART (Viền dày + góc bậc thang + bóng cứng)
+   ========================================================= */
+.pixel-box {
+  position: relative;
+  border: var(--pixel-border-width) solid var(--pixel-border);
+  box-shadow:
+    var(--pixel-shadow-offset) var(--pixel-shadow-offset) 0 var(--pixel-shadow),
+    inset 0 3px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -3px 0 rgba(91, 107, 122, 0.12);
+  border-radius: 0;
+}
+
+/* Tạo cảm giác góc cắt bậc thang pixel ở 4 góc */
+.pixel-stepped {
+  position: relative;
+  border: var(--pixel-border-width) solid var(--pixel-border);
+  box-shadow:
+    var(--pixel-shadow-offset) var(--pixel-shadow-offset) 0 var(--pixel-shadow),
+    inset 0 3px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -3px 0 rgba(91, 107, 122, 0.14);
+  clip-path: polygon(
+    0 6px,
+    3px 6px,
+    3px 3px,
+    6px 3px,
+    6px 0,
+    calc(100% - 6px) 0,
+    calc(100% - 6px) 3px,
+    calc(100% - 3px) 3px,
+    calc(100% - 3px) 6px,
+    100% 6px,
+    100% calc(100% - 6px),
+    calc(100% - 3px) calc(100% - 6px),
+    calc(100% - 3px) calc(100% - 3px),
+    calc(100% - 6px) calc(100% - 3px),
+    calc(100% - 6px) 100%,
+    6px 100%,
+    6px calc(100% - 3px),
+    3px calc(100% - 3px),
+    3px calc(100% - 6px),
+    0 calc(100% - 6px)
+  );
+}
+
+/* Viền pixel dùng drop-shadow ngoài cho khung stepped để bóng không bị cắt bởi clip-path */
+.pixel-card-wrap {
+  filter: drop-shadow(4px 4px 0 var(--pixel-shadow));
+}
+
+.pixel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: var(--pixel-border-width) solid var(--pixel-border);
+  box-shadow:
+    3px 3px 0 var(--pixel-shadow),
+    inset 0 3px 0 rgba(255, 255, 255, 0.75),
+    inset 0 -3px 0 rgba(91, 107, 122, 0.18);
+  font-family: var(--font-body);
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--ink-dark);
+  cursor: pointer;
+  user-select: none;
+  transition: transform 80ms steps(2), box-shadow 80ms steps(2), background-color 120ms steps(2);
+}
+
+.pixel-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow:
+    4px 4px 0 var(--pixel-shadow),
+    inset 0 3px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -3px 0 rgba(91, 107, 122, 0.18);
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow:
+    0 0 0 var(--pixel-shadow),
+    inset 0 2px 0 rgba(91, 107, 122, 0.18);
+}
+
+.pixel-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.pixel-btn:focus-visible,
+.pixel-focus:focus-visible {
+  outline: 3px dashed var(--ink-dark);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   HIỆU ỨNG CHUYỂN ĐỘNG PIXEL (STEPS)
+   ========================================================= */
+@keyframes pixel-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes pixel-cloud-drift {
+  0% {
+    transform: translateX(-8%);
+  }
+  100% {
+    transform: translateX(108%);
+  }
+}
+
+@keyframes pixel-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes pixel-blink-arrow {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes pixel-page-flip-next {
+  0% {
+    opacity: 0.35;
+    transform: translateX(24px) scaleX(0.94);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translateX(6px) scaleX(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scaleX(1);
+  }
+}
+
+@keyframes pixel-page-flip-prev {
+  0% {
+    opacity: 0.35;
+    transform: translateX(-24px) scaleX(0.94);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translateX(-6px) scaleX(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scaleX(1);
+  }
+}
+
+@keyframes pixel-pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.85) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes pixel-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-7px);
+  }
+  50% {
+    transform: translateX(7px);
+  }
+  75% {
+    transform: translateX(-4px);
+  }
+}
+
+@keyframes pixel-confetti {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx, 0px), var(--ty, -40px)) scale(0.6);
+  }
+}
+
+.animate-pixel-bob {
+  animation: pixel-bob 1.2s steps(2) infinite;
+}
+
+.animate-pixel-twinkle {
+  animation: pixel-twinkle 2.4s steps(3) infinite;
+}
+
+.animate-pixel-blink {
+  animation: pixel-blink-arrow 1s steps(2) infinite;
+}
+
+.animate-page-next {
+  animation: pixel-page-flip-next 240ms steps(4) forwards;
+}
+
+.animate-page-prev {
+  animation: pixel-page-flip-prev 240ms steps(4) forwards;
+}
+
+.animate-pixel-pop {
+  animation: pixel-pop-in 180ms steps(3) forwards;
+}
+
+.animate-pixel-shake {
+  animation: pixel-shake 280ms steps(4) forwards;
+}
+
+/* Họa tiết chấm lưới giấy sổ tay nhẹ nhàng */
+.bg-pixel-paper {
+  background-color: var(--bg-cream);
+  background-image: radial-gradient(rgba(91, 107, 122, 0.13) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Thanh cuộn pixel dễ thương */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-cream);
+  border-left: 2px solid var(--pixel-border);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-mint);
+  border: 2px solid var(--pixel-border);
+}
+
+/* Tôn trọng prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-pixel-bob,
+  .animate-pixel-twinkle,
+  .animate-pixel-blink,
+  .animate-page-next,
+  .animate-page-prev,
+  .animate-pixel-pop,
+  .animate-pixel-shake,
+  .pixel-cloud {
+    animation: none !important;
+    transition: none !important;
+  }
+}
