@@ -83,7 +83,7 @@ export const SCHOOL_BIN_QUESTIONS: BinQuestion[] = [
   },
   {
     id: 'school-eraser-ruler',
-    icon: 'rubberBand',
+    icon: 'brokenRuler',
     itemName: 'Tẩy vụn & thước nhựa gãy',
     prompt: 'Cục tẩy cao su dùng mòn và chiếc thước kẻ nhựa bị gãy làm đôi bỏ vào thùng nào?',
     correctBin: 'residual',

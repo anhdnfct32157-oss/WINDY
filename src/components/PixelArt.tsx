@@ -54,6 +54,7 @@ export type PixelIconId =
   | 'cigarette'
   | 'sponge'
   | 'rubberBand'
+  | 'brokenRuler'
   | 'snackWrapper'
   | 'pen'
   | 'mask'
@@ -1151,6 +1152,42 @@ const SPRITES: Record<PixelIconId, GridDef> = {
       '................',
     ],
   },
+  brokenRuler: {
+    palette: {
+      O,
+      k: '#1E293B',
+      w: '#FFFFFF',
+      l: '#D6ECFF',
+      b: '#78B9F2',
+      d: '#4A8BD1',
+    },
+    rows: [
+      '........................',
+      '........................',
+      '........................',
+      '........................',
+      '........................',
+      '.OOOOOOOOOOO............',
+      'OwwkwwkwwkwO............',
+      'OllkllkllklO............',
+      'ObbbbbbbbbbbO...........',
+      'OddddddddddO..O.........',
+      '.OOOOOOOOOO..OOOOOOOOOO.',
+      '............OwwkwwkwwkwO',
+      '.............OlkllkllklO',
+      '............ObbbbbbbbbbO',
+      '.............OdddddddddO',
+      '..............OOOOOOOOO.',
+      '........................',
+      '........................',
+      '........................',
+      '........................',
+      '........................',
+      '........................',
+      '........................',
+      '........................',
+    ],
+  },
   snackWrapper: {
     palette: { O, y: '#FFD25A', r: '#FF859B', w: '#FFF8E7' },
     rows: [
@@ -1681,8 +1718,16 @@ export const PixelBinSprite: React.FC<{
   category: WasteCategory;
   isOpen?: boolean;
   size?: number;
-}> = ({ category, isOpen = false, size = 72 }) => {
-  const c = BIN_COLORS[category];
+  feedbackState?: 'default' | 'correct' | 'wrong';
+}> = ({ category, isOpen = false, size = 72, feedbackState = 'default' }) => {
+  const base = BIN_COLORS[category];
+  const c =
+    feedbackState === 'correct'
+      ? { bg: '#86EFAC', lid: '#22C55E', dark: '#15803D', outline: '#14532D' }
+      : feedbackState === 'wrong'
+        ? { bg: '#FCA5A5', lid: '#EF4444', dark: '#B91C1C', outline: '#450A0A' }
+        : { bg: base.bg, lid: base.lid, dark: base.dark, outline: '#3A4552' };
+
   return (
     <svg
       width={size}
@@ -1694,34 +1739,61 @@ export const PixelBinSprite: React.FC<{
     >
       {/* Nắp thùng: nâng lên và nghiêng nhẹ kiểu pixel khi isOpen = true */}
       <g transform={isOpen ? 'translate(0, -3)' : 'translate(0, 0)'}>
-        <rect x="9" y="3" width="6" height="1" fill="#3A4552" />
+        <rect x="9" y="3" width="6" height="1" fill={c.outline} />
         <rect x="9" y="4" width="6" height="1" fill={c.lid} />
-        <rect x="4" y="5" width="16" height="1" fill="#3A4552" />
+        <rect x="4" y="5" width="16" height="1" fill={c.outline} />
         <rect x="4" y="6" width="16" height="2" fill={c.lid} />
-        <rect x="3" y="6" width="1" height="2" fill="#3A4552" />
-        <rect x="20" y="6" width="1" height="2" fill="#3A4552" />
-        <rect x="4" y="8" width="16" height="1" fill="#3A4552" />
+        <rect x="3" y="6" width="1" height="2" fill={c.outline} />
+        <rect x="20" y="6" width="1" height="2" fill={c.outline} />
+        <rect x="4" y="8" width="16" height="1" fill={c.outline} />
       </g>
 
       {/* Khoảng tối miệng thùng khi mở */}
-      {isOpen && <rect x="6" y="7" width="12" height="2" fill="#3A4552" />}
+      {isOpen && <rect x="6" y="7" width="12" height="2" fill={c.outline} />}
 
       {/* Thân thùng */}
       <rect x="5" y="9" width="14" height="12" fill={c.bg} />
-      <rect x="4" y="9" width="1" height="12" fill="#3A4552" />
-      <rect x="19" y="9" width="1" height="12" fill="#3A4552" />
-      <rect x="5" y="21" width="14" height="1" fill="#3A4552" />
+      <rect x="4" y="9" width="1" height="12" fill={c.outline} />
+      <rect x="19" y="9" width="1" height="12" fill={c.outline} />
+      <rect x="5" y="21" width="14" height="1" fill={c.outline} />
 
       {/* Highlight & Shadow */}
       <rect x="6" y="9" width="2" height="11" fill="#FFF8E7" opacity="0.65" />
-      <rect x="17" y="9" width="2" height="11" fill={c.dark} opacity="0.5" />
+      <rect x="17" y="9" width="2" height="11" fill={c.dark} opacity="0.55" />
 
-      {/* Sọc ngang pixel trên thân */}
-      <rect x="8" y="11" width="8" height="7" fill="#FFF8E7" />
-      <rect x="8" y="11" width="8" height="1" fill="#3A4552" />
-      <rect x="8" y="17" width="8" height="1" fill="#3A4552" />
-      <rect x="10" y="13" width="4" height="3" fill={c.lid} />
-      <rect x="11" y="14" width="2" height="1" fill="#3A4552" />
+      {/* Bảng nhãn trước thân thùng */}
+      <rect x="8" y="11" width="8" height="7" fill="#FFFFFF" />
+      <rect x="8" y="11" width="8" height="1" fill={c.outline} />
+      <rect x="8" y="17" width="8" height="1" fill={c.outline} />
+
+      {feedbackState === 'correct' ? (
+        <>
+          {/* Dấu tick xanh pixel */}
+          <rect x="9" y="14" width="1" height="1" fill="#15803D" />
+          <rect x="10" y="15" width="1" height="1" fill="#15803D" />
+          <rect x="11" y="14" width="1" height="1" fill="#15803D" />
+          <rect x="12" y="13" width="1" height="1" fill="#15803D" />
+          <rect x="13" y="12" width="1" height="1" fill="#15803D" />
+        </>
+      ) : feedbackState === 'wrong' ? (
+        <>
+          {/* Dấu X đỏ pixel */}
+          <rect x="9" y="12" width="1" height="1" fill="#DC2626" />
+          <rect x="13" y="12" width="1" height="1" fill="#DC2626" />
+          <rect x="10" y="13" width="1" height="1" fill="#DC2626" />
+          <rect x="12" y="13" width="1" height="1" fill="#DC2626" />
+          <rect x="11" y="14" width="1" height="1" fill="#DC2626" />
+          <rect x="10" y="15" width="1" height="1" fill="#DC2626" />
+          <rect x="12" y="15" width="1" height="1" fill="#DC2626" />
+          <rect x="9" y="16" width="1" height="1" fill="#DC2626" />
+          <rect x="13" y="16" width="1" height="1" fill="#DC2626" />
+        </>
+      ) : (
+        <>
+          <rect x="10" y="13" width="4" height="3" fill={c.lid} />
+          <rect x="11" y="14" width="2" height="1" fill={c.outline} />
+        </>
+      )}
     </svg>
   );
 };

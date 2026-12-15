@@ -502,8 +502,23 @@ export const GamePage: React.FC<GamePageProps> = ({
               isDragging ? 'scale(1.06)' : 'scale(1)'
             }`,
             touchAction: isAnswered ? 'auto' : 'none',
+            backgroundColor: isAnswered
+              ? selectedBin === currentQuestion.correctBin
+                ? '#DCFCE7'
+                : '#FEE2E2'
+              : '#FFFFFF',
+            borderColor: isAnswered
+              ? selectedBin === currentQuestion.correctBin
+                ? '#15803D'
+                : '#B91C1C'
+              : undefined,
+            boxShadow: isAnswered
+              ? selectedBin === currentQuestion.correctBin
+                ? '4px 4px 0 #15803D'
+                : '4px 4px 0 #991B1B'
+              : undefined,
           }}
-          className={`pixel-box bg-white px-6 py-4 flex flex-col items-center gap-2 select-none z-20 ${
+          className={`pixel-box px-6 py-4 flex flex-col items-center gap-2 select-none z-20 ${
             isAnswered ? 'cursor-default' : 'cursor-grab active:cursor-grabbing'
           } ${shakeCard ? 'animate-pixel-shake' : ''}`}
         >
@@ -511,7 +526,17 @@ export const GamePage: React.FC<GamePageProps> = ({
           <h3 className="font-body text-xl sm:text-2xl font-extrabold text-[#3A4552] leading-snug">
             {currentQuestion.itemName}
           </h3>
-          {!isAnswered && (
+          {isAnswered ? (
+            <p
+              className={`font-body text-base font-extrabold ${
+                selectedBin === currentQuestion.correctBin ? 'text-[#14532D]' : 'text-[#991B1B]'
+              }`}
+            >
+              {selectedBin === currentQuestion.correctBin
+                ? '✓ VỨT ĐÚNG THÙNG RỒI!'
+                : '✗ VỨT NHẦM THÙNG RỒI!'}
+            </p>
+          ) : (
             <p className="font-body text-sm sm:text-base font-semibold text-[#556372]">
               Kéo vào thùng hoặc bấm chọn thùng bên dưới
             </p>
@@ -529,22 +554,44 @@ export const GamePage: React.FC<GamePageProps> = ({
 
           let cardBg = info.bg;
           let cardBorderColor: string | undefined;
+          let cardShadow: string | undefined;
+          let cardTextColor = '#3A4552';
+          let cardSubTextColor = 'rgba(58, 69, 82, 0.8)';
           let cardOpacity = 1;
-          let statusBadge: { text: string; bg: string; color: string } | null = null;
+          let binFeedbackState: 'default' | 'correct' | 'wrong' = 'default';
+          let statusBadge: { text: string; bg: string; color: string; border: string } | null = null;
 
           if (isAnswered) {
             if (isCorrectBin) {
-              cardBg = '#7CE88B'; // Xanh lá nổi bật cho thùng đúng
-              cardBorderColor = '#166534';
+              cardBg = '#4ADE80'; // Xanh lá sáng rõ ràng cho thùng đúng
+              cardBorderColor = '#14532D';
+              cardShadow = '4px 4px 0 #14532D, inset 0 3px 0 rgba(255,255,255,0.5)';
+              cardTextColor = '#052E16';
+              cardSubTextColor = '#14532D';
               cardOpacity = 1;
-              statusBadge = { text: '✓ ĐÚNG', bg: '#16A34A', color: '#FFFFFF' };
+              binFeedbackState = 'correct';
+              statusBadge = {
+                text: '✓ ĐÚNG',
+                bg: '#14532D',
+                color: '#FFFFFF',
+                border: '#052E16',
+              };
             } else if (isSelectedWrong) {
-              cardBg = '#FF7E93'; // Đỏ nổi bật cho thùng chọn sai
-              cardBorderColor = '#991B1B';
+              cardBg = '#DC2626'; // Đỏ tươi rõ ràng cho thùng chọn sai
+              cardBorderColor = '#7F1D1D';
+              cardShadow = '4px 4px 0 #7F1D1D, inset 0 3px 0 rgba(255,255,255,0.28)';
+              cardTextColor = '#FFFFFF';
+              cardSubTextColor = '#FEE2E2';
               cardOpacity = 1;
-              statusBadge = { text: '✗ SAI', bg: '#DC2626', color: '#FFFFFF' };
+              binFeedbackState = 'wrong';
+              statusBadge = {
+                text: '✗ SAI',
+                bg: '#7F1D1D',
+                color: '#FFFFFF',
+                border: '#450A0A',
+              };
             } else {
-              cardOpacity = 0.45;
+              cardOpacity = 0.35;
             }
           }
 
@@ -560,18 +607,23 @@ export const GamePage: React.FC<GamePageProps> = ({
               style={{
                 backgroundColor: cardBg,
                 borderColor: cardBorderColor,
+                boxShadow: cardShadow,
                 opacity: cardOpacity,
               }}
-              className={`pixel-btn flex-col p-4 min-h-[168px] text-center relative ${
+              className={`pixel-btn flex-col p-4 min-h-[176px] text-center relative ${
                 isHovered ? 'scale-[1.03] ring-4 ring-[#3A4552]' : ''
               } ${isAnswered ? 'cursor-default' : ''} ${
-                isAnswered && isCorrectBin ? 'ring-4 ring-[#166534]' : ''
-              } ${isSelectedWrong ? 'ring-4 ring-[#991B1B]' : ''}`}
+                isAnswered && isCorrectBin ? 'scale-[1.02] ring-4 ring-[#15803D]' : ''
+              } ${isSelectedWrong ? 'animate-pixel-shake ring-4 ring-[#7F1D1D]' : ''}`}
             >
               {statusBadge && (
                 <div
-                  style={{ backgroundColor: statusBadge.bg, color: statusBadge.color }}
-                  className="border-2 border-[#3A4552] px-3.5 py-1 font-body text-base sm:text-lg font-extrabold"
+                  style={{
+                    backgroundColor: statusBadge.bg,
+                    color: statusBadge.color,
+                    borderColor: statusBadge.border,
+                  }}
+                  className="border-2 px-3.5 py-1 font-body text-base sm:text-lg font-extrabold"
                 >
                   {statusBadge.text}
                 </div>
@@ -580,12 +632,18 @@ export const GamePage: React.FC<GamePageProps> = ({
               <PixelBinSprite
                 category={cat}
                 isOpen={isHovered || (isAnswered && isCorrectBin)}
-                size={66}
+                feedbackState={binFeedbackState}
+                size={68}
               />
-              <div className="font-body text-base sm:text-lg font-extrabold text-[#3A4552] leading-snug">
+              <div
+                style={{ color: cardTextColor }}
+                className="font-body text-base sm:text-lg font-extrabold leading-snug"
+              >
                 {info.label}
               </div>
-              <div className="font-body text-sm font-bold text-[#3A4552]/80">Phím [{idx + 1}]</div>
+              <div style={{ color: cardSubTextColor }} className="font-body text-sm font-bold">
+                Phím [{idx + 1}]
+              </div>
             </button>
           );
         })}
@@ -594,7 +652,15 @@ export const GamePage: React.FC<GamePageProps> = ({
       {/* Giải thích ngắn + nút Câu tiếp theo / Xem kết quả */}
       {isAnswered && (
         <div className="pixel-box bg-[#FFF8E7] p-4 sm:p-5 space-y-4 animate-pixel-pop">
-          <div className="bg-[#BFE0FF]/65 border-[3px] border-[#5B6B7A] p-4 flex items-start gap-3">
+          <div
+            style={{
+              backgroundColor:
+                selectedBin === currentQuestion.correctBin ? '#DCFCE7' : '#FEE2E2',
+              borderColor:
+                selectedBin === currentQuestion.correctBin ? '#15803D' : '#B91C1C',
+            }}
+            className="border-[3px] p-4 flex items-start gap-3"
+          >
             <div className="bg-[#FFF8E7] border-2 border-[#5B6B7A] p-1.5 shrink-0">
               <PixelIcon id="lightbulb" size={26} />
             </div>
