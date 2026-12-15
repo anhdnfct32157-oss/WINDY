@@ -439,24 +439,40 @@ const SPRITES: Record<PixelIconId, GridDef> = {
 
   // --- RÁC HỮU CƠ ---
   banana: {
-    palette: { O, y: '#FFD766', l: '#FFE9A8', b: '#9B6F47' },
+    palette: {
+      O: '#1A1E24',
+      w: '#FFFDF2',
+      l: '#FFF04D',
+      y: '#FFD400',
+      d: '#DFB300',
+      s: '#B89200',
+      g: '#A4B82B',
+    },
     rows: [
-      '.......OO.......',
-      '......ObbO......',
-      '......OyyO......',
-      '.....OlyylO.....',
-      '....OlyyyylO....',
-      '...OlyOyyOylO...',
-      '..OlyO.yy.OylO..',
-      '.OllO..yy..OyyO.',
-      'OllO...yy...OyyO',
-      'OOO...OyyO...OOO',
-      '......OyyO......',
-      '......ObbO......',
-      '.......OO.......',
-      '................',
-      '................',
-      '................',
+      '........................',
+      '........................',
+      '........................',
+      '........................',
+      '...........OOO..........',
+      '..........OgylO.........',
+      '.........OwyyyO.........',
+      '........OwyyyyO.........',
+      '.......OlyyyyydO........',
+      '.......OlyydyyydO.......',
+      '...OOOOOlyydyydddO......',
+      '..OyyyyOlyydyddddO.OOO..',
+      '..OsssOOlyyyyydddOOyyO..',
+      '...OOwwyyyyyyyydddyyO...',
+      '..OwwyyyyyyyyyyddddOO...',
+      '.OwlyyyyyyyOOddddddyyO..',
+      '.OyyyyyyyyO..OddddddyO..',
+      '.OyyyyyOOO....OOOddddO..',
+      '.OOOOOO..........OOOOO..',
+      '........................',
+      '........................',
+      '........................',
+      '........................',
+      '........................',
     ],
   },
   apple: {
@@ -1377,11 +1393,14 @@ export const PixelIcon: React.FC<{
   label?: string;
 }> = ({ id, size = 32, className = '', label }) => {
   const def = SPRITES[id] || SPRITES.sprout;
+  const gridH = def.rows.length || 16;
+  const gridW = def.rows[0]?.length || 16;
+  const gridSize = Math.max(gridW, gridH);
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 16 16"
+      viewBox={`0 0 ${gridSize} ${gridSize}`}
       shapeRendering="crispEdges"
       className={`pixelated shrink-0 inline-block ${className}`}
       role={label ? 'img' : undefined}

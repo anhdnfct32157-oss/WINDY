@@ -11,8 +11,9 @@ export interface BinQuestion {
 
 /**
  * =========================================================
- * NGÂN HÀNG 10 ĐỒ VẬT TRƯỜNG HỌC ĐỂ PHÂN LOẠI VÀO 4 THÙNG RÁC
- * Phân bố đều và xen kẽ qua 4 nhóm: hữu cơ, tái chế, còn lại, nguy hại.
+ * NGÂN HÀNG 22 ĐỒ VẬT QUEN THUỘC Ở TRƯỜNG HỌC
+ * Mỗi ván chơi sẽ chọn ngẫu nhiên 10 món và xáo trộn thứ tự
+ * để mỗi lần chơi đều là một trải nghiệm mới mẻ!
  * =========================================================
  */
 export const SCHOOL_BIN_QUESTIONS: BinQuestion[] = [
@@ -33,7 +34,7 @@ export const SCHOOL_BIN_QUESTIONS: BinQuestion[] = [
     explanation: 'Giấy vở khô sạch không dính dầu mỡ có thể tái chế thành giấy mới.',
   },
   {
-    id: 'school-fruit',
+    id: 'school-banana',
     icon: 'banana',
     itemName: 'Vỏ chuối ăn giờ ra chơi',
     prompt: 'Ăn xong quả chuối mang theo ở lớp, phần vỏ chuối bỏ vào thùng nào cho đúng?',
@@ -96,4 +97,118 @@ export const SCHOOL_BIN_QUESTIONS: BinQuestion[] = [
     correctBin: 'recyclable',
     explanation: 'Chai nhựa PET rỗng và sạch là nguyên liệu tái chế phổ biến nhất.',
   },
+  {
+    id: 'school-apple',
+    icon: 'apple',
+    itemName: 'Lõi táo ăn dở giờ ra chơi',
+    prompt: 'Ăn xong quả táo mang theo lúc giải lao, phần lõi táo bỏ vào thùng nào?',
+    correctBin: 'organic',
+    explanation: 'Lõi táo là phần thực vật tự nhiên, phân hủy sinh học nhanh chóng trong đất.',
+  },
+  {
+    id: 'school-straw',
+    icon: 'straw',
+    itemName: 'Ống hút nhựa ở căn-tin',
+    prompt: 'Chiếc ống hút nhựa dùng một lần sau khi uống nước ở căn-tin bỏ vào thùng nào?',
+    correctBin: 'residual',
+    explanation: 'Ống hút nhựa quá nhỏ và nhẹ nên lọt khỏi dây chuyền tái chế, cần bỏ vào Rác còn lại.',
+  },
+  {
+    id: 'school-can',
+    icon: 'can',
+    itemName: 'Lon nước ngọt nhôm rỗng',
+    prompt: 'Uống hết lon nước ngọt ở căn-tin, bạn dẫm nhẹ cho dẹp rồi bỏ vào thùng nào?',
+    correctBin: 'recyclable',
+    explanation: 'Lon nhôm sạch có thể nấu chảy tái chế nhiều lần và tiết kiệm rất nhiều điện năng.',
+  },
+  {
+    id: 'school-newspaper',
+    icon: 'newspaper',
+    itemName: 'Đề cương & giấy nháp cũ',
+    prompt: 'Xấp giấy nháp, tờ rơi sạch cuối học kỳ (đã dùng cả hai mặt) bỏ vào thùng nào?',
+    correctBin: 'recyclable',
+    explanation: 'Giấy in khô sạch không dính bẩn là rác tái chế có giá trị cao.',
+  },
+  {
+    id: 'school-cardboard',
+    icon: 'cardboard',
+    itemName: 'Thùng giấy carton đựng sách lớp',
+    prompt: 'Thùng bìa cứng đựng sách giáo khoa của lớp sau khi gấp phẳng bỏ vào thùng nào?',
+    correctBin: 'recyclable',
+    explanation: 'Bìa carton khô sạch rất dễ tái chế thành giấy mới và bao bì giấy.',
+  },
+  {
+    id: 'school-tissue',
+    icon: 'tissue',
+    itemName: 'Khăn giấy lau tay đã sử dụng',
+    prompt: 'Tờ khăn giấy bạn vừa dùng để lau tay, lau bàn học xong cần bỏ vào thùng nào?',
+    correctBin: 'residual',
+    explanation: 'Khăn giấy đã thấm bẩn có sợi giấy rất ngắn nên không tái chế được, thuộc Rác còn lại.',
+  },
+  {
+    id: 'school-mask',
+    icon: 'mask',
+    itemName: 'Khẩu trang y tế đã dùng ở lớp',
+    prompt: 'Chiếc khẩu trang y tế đeo cả buổi học cần gấp gọn và bỏ vào thùng nào?',
+    correctBin: 'residual',
+    explanation: 'Khẩu trang đã dùng làm từ vải không dệt nhựa và có nguy cơ chứa vi khuẩn nên thuộc Rác còn lại.',
+  },
+  {
+    id: 'school-snack',
+    icon: 'snackWrapper',
+    itemName: 'Vỏ gói bánh snack căn-tin',
+    prompt: 'Vỏ gói bim bim có lớp tráng bạc bên trong sau khi ăn xong bỏ vào thùng nào?',
+    correctBin: 'residual',
+    explanation: 'Bao bì màng ghép vừa có nhựa vừa tráng bạc rất khó tách rời để tái chế nên bỏ thùng Còn lại.',
+  },
+  {
+    id: 'school-cup',
+    icon: 'plasticCup',
+    itemName: 'Ly nhựa trà sữa đã tráng sạch',
+    prompt: 'Ly nhựa uống nước ở căn-tin sau khi đổ hết đá và tráng sạch sẽ bỏ vào thùng nào?',
+    correctBin: 'recyclable',
+    explanation: 'Ly nhựa sạch khô không còn đường hay sữa thừa có thể thu gom tái chế.',
+  },
+  {
+    id: 'school-leaves',
+    icon: 'leaves',
+    itemName: 'Lá cây rụng khi trực nhật sân trường',
+    prompt: 'Đống lá cây khô bạn vừa quét gọn dưới sân trường cần bỏ vào thùng nào?',
+    correctBin: 'organic',
+    explanation: 'Lá cây rụng là chất thải thực vật hữu cơ, ủ thành phân xanh rất tốt cho cây.',
+  },
+  {
+    id: 'school-ceramic',
+    icon: 'brokenCeramic',
+    itemName: 'Mảnh chén sứ ăn trưa bị vỡ',
+    prompt: 'Chén sứ lỡ tay làm vỡ (đã được gói kín nhiều lớp giấy báo cho an toàn) bỏ thùng nào?',
+    correctBin: 'residual',
+    explanation: 'Gốm sứ vỡ không nấu chảy tái chế chung với thủy tinh được nên bỏ vào Rác còn lại.',
+  },
+  {
+    id: 'school-ewaste',
+    icon: 'brokenPhone',
+    itemName: 'Chuột máy tính / dây cáp hỏng phòng Tin',
+    prompt: 'Dây cáp và thiết bị điện tử nhỏ bị hỏng không sửa được nữa thuộc nhóm nào?',
+    correctBin: 'hazardous',
+    explanation: 'Linh kiện điện tử hỏng chứa chì, bo mạch và hợp chất độc hại nên thuộc nhóm Rác nguy hại.',
+  },
 ];
+
+export function pickRandomSchoolQuestions(count = 10, previousIds: string[] = []): BinQuestion[] {
+  const shuffle = <T,>(arr: T[]): T[] => {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  };
+
+  // Ưu tiên các câu chưa xuất hiện ở ván ngay trước đó để mỗi lần chơi mới lạ nhất
+  const unseen = shuffle(SCHOOL_BIN_QUESTIONS.filter((q) => !previousIds.includes(q.id)));
+  const seen = shuffle(SCHOOL_BIN_QUESTIONS.filter((q) => previousIds.includes(q.id)));
+  const pool = [...unseen, ...seen].slice(0, count);
+
+  return shuffle(pool);
+}

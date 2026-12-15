@@ -1,5 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BinQuestion, SCHOOL_BIN_QUESTIONS } from '../data/questions';
+import {
+  BinQuestion,
+  pickRandomSchoolQuestions,
+  SCHOOL_BIN_QUESTIONS,
+} from '../data/questions';
 import {
   BIN_COLORS,
   MascotMood,
@@ -32,6 +36,9 @@ export const GamePage: React.FC<GamePageProps> = ({
   onGoToHandbook,
 }) => {
   const [phase, setPhase] = useState<GamePhase>('MENU');
+  const [roundQuestions, setRoundQuestions] = useState<BinQuestion[]>(() =>
+    pickRandomSchoolQuestions(10)
+  );
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedBin, setSelectedBin] = useState<WasteCategory | null>(null);
   const [score, setScore] = useState(0);
@@ -53,13 +60,19 @@ export const GamePage: React.FC<GamePageProps> = ({
     hazardous: null,
   });
 
-  const questions = SCHOOL_BIN_QUESTIONS;
+  const questions = roundQuestions;
   const currentQuestion = questions[currentIndex];
   const isLastQuestion = currentIndex === questions.length - 1;
   const isAnswered = selectedBin !== null;
 
   const startGame = useCallback(() => {
     playClick();
+    setRoundQuestions((prev) =>
+      pickRandomSchoolQuestions(
+        10,
+        prev.map((q) => q.id)
+      )
+    );
     setCurrentIndex(0);
     setSelectedBin(null);
     setScore(0);
@@ -262,7 +275,7 @@ export const GamePage: React.FC<GamePageProps> = ({
             Thể Lệ Nhanh
           </h3>
           <ul className="font-body text-base font-semibold text-[#3A4552] space-y-2 list-disc pl-5 leading-relaxed">
-            <li>Tổng cộng {questions.length} đồ vật quen thuộc ở trường học.</li>
+            <li>Mỗi ván rút ngẫu nhiên {questions.length} món khác nhau từ ngân hàng {SCHOOL_BIN_QUESTIONS.length} đồ vật trường học.</li>
             <li>Mỗi lần vứt đúng thùng được +10 điểm (đúng liên tiếp 3 món trở lên được cộng thêm +5 điểm Combo).</li>
             <li>Dưới các thùng rác luôn hiện 1 câu giải thích ngắn để bạn nhớ lâu.</li>
           </ul>
